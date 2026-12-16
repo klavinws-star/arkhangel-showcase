@@ -16,6 +16,6 @@ export function cinema(renderer){
  let w=1,h=1;
  function draw(mat,target){quad.material=mat;renderer.setRenderTarget(target);renderer.render(screen,camera)}
  function resize(){const d=renderer.getDrawingBufferSize(new T.Vector2());w=d.x;h=d.y;sceneTarget.setSize(w,h);a.setSize(Math.max(1,w>>1),Math.max(1,h>>1));b.setSize(a.width,a.height)}
- function render(scene,camera,index){renderer.setRenderTarget(sceneTarget);renderer.render(scene,camera);draw(extract,a);blur.uniforms.src.value=a.texture;blur.uniforms.stepUV.value.set(1.8/a.width,0);draw(blur,b);blur.uniforms.src.value=b.texture;blur.uniforms.stepUV.value.set(0,1.8/a.height);draw(blur,a);finish.uniforms.warmth.value=index===2||index===7?.75:.12;finish.uniforms.bloom.value=index===0?.32:index===2||index===5?.34:.22;finish.uniforms.exposure.value=index===3?1.20:1.08;draw(finish,null)}
+ function render(scene,camera,index){renderer.setRenderTarget(sceneTarget);renderer.render(scene,camera);draw(extract,a);blur.uniforms.src.value=a.texture;blur.uniforms.stepUV.value.set(1.8/a.width,0);draw(blur,b);blur.uniforms.src.value=b.texture;blur.uniforms.stepUV.value.set(0,1.8/a.height);draw(blur,a);finish.uniforms.warmth.value=index===2||index===7?.75:.12;finish.uniforms.bloom.value=index===0?.32:index===2||index===5?.34:.22;finish.uniforms.exposure.value=index===3?1.24:index<0?1.18:1.08;draw(finish,null)}
  return {resize,render};
 }
