@@ -1,0 +1,53 @@
+(()=>{'use strict';
+const sky=document.getElementById('sky'),canvas=document.getElementById('space'),labels=document.getElementById('labels'),status=document.getElementById('render-state');
+const TAU=Math.PI*2,worlds=[
+['core','ARK',0,0,1.48,[1,.69,.27],0],
+['execution','VECTOR',2.72,3.07,.43,[.68,.75,.69],1],
+['worlds','HABITAT',3.99,.20,.76,[.20,.58,.57],2],
+['labs','GENESIS',5.22,3.99,.90,[.76,.41,.24],3],
+['archive','MNEMOS',5.68,5.55,.48,[.66,.70,.63],4],
+['thread','NIT',6.63,2.50,.51,[.49,.49,.71],5],
+['future','HORIZON',7.16,.72,.66,[.41,.62,.77],6]];
+const anchor=worlds.map(w=>{let a=document.createElement('a');a.href='#'+w[0];a.className='planet-label';a.textContent=w[1];labels.append(a);return a});
+let gl,P,L,bSphere,bLine,bRing,vertexCount,ringCount,raf=0,visible=true,lost=false,disabled=false,t=0,last=0,yaw=.11,elev=.76,drag=null,scale=1,aspect=1,calls=0;
+const mq=matchMedia('(prefers-reduced-motion: reduce)');let state=window.arkState||{paused:mq.matches,quality:'auto'};
+const V=`attribute vec3 a;uniform vec3 center,right,up,view;uniform vec2 extent;uniform float radius,spin;varying vec3 n,p;void main(){vec3 q=a;float c=cos(spin),s=sin(spin);p=vec3(c*q.x+s*q.z,q.y,-s*q.x+c*q.z);n=q;vec3 w=center+q*radius;gl_Position=vec4(dot(w,right)/extent.x,dot(w,up)/extent.y,-dot(w,view)/30.,1.);}`;
+const F=`precision highp float;varying vec3 n,p;uniform vec3 color,center,view;uniform float kind,time,halo;
+float h(vec3 v){return fract(sin(dot(v,vec3(127.1,311.7,74.7)))*43758.5453123);}
+float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 q){return .55*noise(q)+.27*noise(q*2.1)+.13*noise(q*4.3)+.05*noise(q*9.);}
+void main(){vec3 N=normalize(n),Q=normalize(p);float ndv=max(0.,dot(N,view));if(halo>0.5){float edge=pow(1.-ndv,3.2);gl_FragColor=vec4(color,edge*.24);return;}float v=fb(Q*7.+kind*13.),fine=noise(Q*49.);vec3 c=color; if(kind<.5){float cell=fb(Q*18.+vec3(time*.025));float fil=pow(1.-abs(sin((cell+fb(Q*4.))*16.)),5.);c=mix(vec3(.77,.16,.035),vec3(1.,.90,.58),smoothstep(.18,.81,cell));c+=vec3(.21,.16,.08)*fil;c*=.65+.42*pow(ndv,.48);gl_FragColor=vec4(c,1.);return;}
+if(kind==2.){float land=fb(Q*4.7+3.);c=mix(vec3(.025,.15,.22),vec3(.16,.52,.49),smoothstep(.25,.7,land));c=mix(c,vec3(.58,.64,.37),smoothstep(.52,.67,land));float cloud=fb(Q*9.+vec3(1.3,0,1));c=mix(c,vec3(.84,.89,.79),smoothstep(.62,.78,cloud)*.8);}
+else if(kind==3.){float band=.5+.5*sin(Q.y*43.+fb(Q*5.)*8.);c=mix(color*.50,vec3(.92,.74,.48),band*.68+v*.26);}
+else if(kind==1.){c=mix(color*.35,color*1.25,v);c+=vec3(.14)*pow(fine,12.);}
+else if(kind==4.){c=mix(vec3(.21,.27,.28),vec3(.82,.81,.69),smoothstep(.19,.76,v));}
+else if(kind==5.){float vein=pow(1.-abs(sin(v*26.+Q.y*8.)),7.);c=color*(.42+v*.8)+vec3(.19,.20,.25)*vein;}
+else {float band=.5+.5*sin(Q.y*27.+fb(Q*7.)*5.);c=mix(color*.42,vec3(.69,.83,.86),.55*band+.35*v);}
+vec3 key=normalize(-center+vec3(0,3.,1.));float diffuse=max(0.,dot(N,key));float ambient=.12+.17*max(0.,dot(N,normalize(vec3(-2.,3.,4.))));float spec=pow(max(0.,dot(reflect(-key,N),view)),20.);vec3 rim=color*pow(1.-ndv,4.)*(.16+.32*diffuse);c=c*(ambient+.93*diffuse)+rim+vec3(.75,.68,.52)*spec*.12;c+=fine*.013;gl_FragColor=vec4(c,1.);}
+`;
+const LV=`attribute vec3 a;uniform vec3 right,up,view;uniform vec2 extent;void main(){gl_Position=vec4(dot(a,right)/extent.x,dot(a,up)/extent.y,-dot(a,view)/30.,1.);}`,LF=`precision mediump float;uniform vec4 tint;void main(){gl_FragColor=tint;}`;
+function prog(v,f){function sh(k,s){const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+function buffer(a){let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);return b}
+function geometry(){let a=[];const point=(i,j)=>{let u=i/48*TAU,v=j/28*Math.PI;return [Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)]};for(let j=0;j<28;j++)for(let i=0;i<48;i++){const q=point(i,j),r=point(i+1,j),s=point(i+1,j+1),t=point(i,j+1);a.push(...q,...r,...s,...q,...s,...t)}vertexCount=a.length/3;bSphere=buffer(a);bLine=gl.createBuffer();bRing=gl.createBuffer()}
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+let right,up,view,extent,positions=[];
+function basis(){right=[Math.cos(yaw),0,-Math.sin(yaw)];up=[-Math.sin(yaw)*Math.sin(elev),Math.cos(elev),-Math.cos(yaw)*Math.sin(elev)];view=[Math.sin(yaw)*Math.cos(elev),Math.sin(elev),Math.cos(yaw)*Math.cos(elev)];const mobile=sky.clientWidth<700;let x=mobile?5.65:Math.max(8.35,aspect*4.4);extent=[x,x/aspect];scale=mobile?.62:1}
+function location(w,i){const a=w[3]+(i?t*.009/(1+i*.13):0);return [w[2]*Math.cos(a)*scale,0,w[2]*Math.sin(a)*(scale<1?1.15:1)]}
+function loc(p){return [(dot(p,right)/extent[0]+1)*.5*sky.clientWidth,(1-dot(p,up)/extent[1])*.5*sky.clientHeight]}
+function common(p){gl.uniform3fv(gl.getUniformLocation(p,'right'),right);gl.uniform3fv(gl.getUniformLocation(p,'up'),up);gl.uniform3fv(gl.getUniformLocation(p,'view'),view);gl.uniform2fv(gl.getUniformLocation(p,'extent'),extent)}
+function attr(p,b){gl.bindBuffer(gl.ARRAY_BUFFER,b);const a=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0)}
+function line(a,tint,mode=gl.LINE_STRIP){gl.useProgram(L);common(L);gl.bindBuffer(gl.ARRAY_BUFFER,bLine);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);attr(L,bLine);gl.uniform4fv(gl.getUniformLocation(L,'tint'),tint);gl.drawArrays(mode,0,a.length/3);calls++}
+function sphere(w,p,i,halo=0){gl.useProgram(P);common(P);attr(P,bSphere);gl.uniform3fv(gl.getUniformLocation(P,'center'),p);gl.uniform3fv(gl.getUniformLocation(P,'color'),w[5]);gl.uniform1f(gl.getUniformLocation(P,'radius'),w[4]*(halo?1.045:1));gl.uniform1f(gl.getUniformLocation(P,'spin'),t*.08/(i+1));gl.uniform1f(gl.getUniformLocation(P,'kind'),w[6]);gl.uniform1f(gl.getUniformLocation(P,'time'),t);gl.uniform1f(gl.getUniformLocation(P,'halo'),halo);gl.drawArrays(gl.TRIANGLES,0,vertexCount);calls++}
+function ring(p){let a=[];const r=(u,v)=>[p[0]+Math.cos(u)*v,p[1]+Math.sin(u)*v*.35,p[2]+Math.sin(u)*v*.937];for(let k=0;k<3;k++){a=[];let i=1.08+k*.15,o=i+.105;for(let j=0;j<96;j++){let u=j/96*TAU,v=(j+1)/96*TAU;a.push(...r(u,i),...r(v,i),...r(v,o),...r(u,i),...r(v,o),...r(u,o))}line(a,[.73,.57,.41,.42+k*.13],gl.TRIANGLES)}}
+const glow=document.createElement('div');glow.style.cssText='position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#f6c28a26 0%,#e4a05a25 35%,#e48a3a10 51%,transparent 72%);transform:translate(-50%,-50%);z-index:-1';sky.prepend(glow);
+function render(){if(!gl||lost||disabled||state.quality==='static')return;basis();calls=0;gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(let w of worlds.slice(1)){let a=[];for(let j=0;j<=128;j++){let th=j/128*TAU;a.push(w[2]*Math.cos(th)*scale,0,w[2]*Math.sin(th)*(scale<1?1.15:1))}line(a,[.72,.77,.77,.37])}gl.depthMask(true);positions=worlds.map(location);ring(positions[3]);worlds.forEach((w,i)=>sphere(w,positions[i],i));gl.depthMask(false);worlds.forEach((w,i)=>{if(i>0)sphere(w,positions[i],i,1)});gl.depthMask(true);
+const pixel=sky.clientWidth/(extent[0]*2);worlds.forEach((w,i)=>{let [x,y]=loc(positions[i]);anchor[i].style.left=clamp(x,36,sky.clientWidth-36)+'px';anchor[i].style.top=clamp(y+w[4]*pixel+6,0,sky.clientHeight-26)+'px'});let [x,y]=loc([0,0,0]);glow.style.left=x+'px';glow.style.top=y+'px';glow.style.width=glow.style.height=(pixel*6.1)+'px';window.arkSpaceStats={calls,triangles:vertexCount/3*(worlds.length+6),width:canvas.width,height:canvas.height,view:yaw,quality:state.quality};}
+function fit(){if(!gl)return;const d=Math.min(devicePixelRatio||1,state.quality==='high'?1.5:state.quality==='low'?1:1.25);let w=sky.clientWidth,h=sky.clientHeight;canvas.width=Math.max(1,Math.round(w*d));canvas.height=Math.max(1,Math.round(h*d));aspect=w/h;render()}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
+function loop(now){raf=0;if(!visible||state.paused||document.hidden||lost||disabled||state.quality==='static'){last=0;return}if(last)t+=Math.min((now-last)/1000,.05);last=now;render();raf=requestAnimationFrame(loop)}
+function sync(){if(state.quality==='static'||lost||disabled){stop();sky.classList.remove('ready');glow.hidden=true;status.textContent=lost?'STATIC / CONTEXT':disabled?'STATIC / NO WEBGL':'STATIC';return}if(!gl)init();if(!gl||disabled)return;sky.classList.add('ready');glow.hidden=false;status.textContent='WEBGL / '+state.quality.toUpperCase();if(visible&&!document.hidden){fit();if(!state.paused&&!raf)raf=requestAnimationFrame(loop);else if(state.paused)stop()}else stop()}
+function init(){try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'high-performance'});if(!gl)throw Error('No WebGL');P=prog(V,F);L=prog(LV,LF);geometry();fit();}catch(e){disabled=true;gl=null;console.warn('Constellation fallback',e.message)}}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;stop();sync()});canvas.addEventListener('webglcontextrestored',()=>{lost=false;disabled=false;gl=null;sync()});
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,elev};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw=clamp(drag.yaw+(e.clientX-drag.x)*.002,-.48,.48);elev=clamp(drag.elev-(e.clientY-drag.y)*.002,.55,1.08);render()});for(const e of ['pointerup','pointercancel'])canvas.addEventListener(e,()=>drag=null);
+new ResizeObserver(()=>{if(visible)fit()}).observe(sky);new IntersectionObserver(es=>{visible=es[0].isIntersecting;sync()},{threshold:.01}).observe(sky);document.addEventListener('visibilitychange',sync);window.addEventListener('arkchange',e=>{state=e.detail;sync()});sync();
+})();
