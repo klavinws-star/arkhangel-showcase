@@ -11,3 +11,6 @@ main{max-width:1400px;margin:auto;padding:0 48px 40px}.sector{position:relative;
 
 /* Performance pass: avoid costly full-width backdrop re-blur during scroll. */
 .topbar{backdrop-filter:none;background:#0b0b13f7}.art-viewport{contain:layout paint}.closing{margin-top:40px}.paused .observatory *{animation-play-state:paused!important}
+
+/* Locale switch, same visual grammar as the existing controls. */
+.lang-switch{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 8px;color:#e6dafa;border:1px solid #82729755;border-radius:6px;text-decoration:none;font:600 11px/1 monospace;letter-spacing:.1em;background:#15121d}.lang-switch:hover,.lang-switch:focus-visible{border-color:#c5b7f5;color:white}.controls{flex-shrink:0}
