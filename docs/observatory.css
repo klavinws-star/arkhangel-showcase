@@ -1,0 +1,78 @@
+.observatory .brand{display:flex;align-items:center;gap:12px}
+.observatory .brand svg{width:30px;height:30px}
+.observatory .mono,.observatory .eyebrow,.observatory .index,.observatory .chapter,.observatory .status,.observatory .source-link,.observatory .foot{font-family:Consolas,"Liberation Mono",monospace;letter-spacing:.09em;font-size:11px}
+.observatory .mono,.observatory .eyebrow,.observatory .chapter,.observatory .foot{color:#a99dbd}
+.observatory button{font:inherit;cursor:pointer;color:#e7dcf7;background:#171322;border:1px solid #655578;padding:8px 13px;border-radius:3px}
+.observatory h1,.observatory h2{font-family:"Noto Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.045em;margin:0}
+.observatory h1{font-size:clamp(44px,6.2vw,90px);max-width:1000px}
+.observatory h2{font-size:clamp(34px,4vw,61px)}
+.observatory p{margin:12px 0;color:#bcb4cc;max-width:65ch}
+.observatory .intro{padding:38px 0 21px;display:flex;justify-content:space-between;align-items:end;gap:22px}
+.observatory .intro p{max-width:370px;margin:0}
+.observatory .scene{position:relative;isolation:isolate;border-top:1px solid var(--line);padding:27px 0 36px;overflow:hidden}
+.observatory .scene:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#080910a8,#08091022,#080910b8),url(assets/nebula.jpg) center/cover;opacity:.75}
+.observatory .chapter{display:flex;justify-content:space-between;gap:12px;padding:0 0 22px}
+.observatory .status{color:#e7dbf9;border:1px solid #71638d;padding:4px 8px;white-space:nowrap}
+.observatory .status.qa{color:#b9acc9;border-color:#554a66}
+.observatory .split{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.5fr);align-items:center;gap:25px}
+.observatory .scene-one .copy{padding:20px 0 22px}
+.observatory .art{width:100%;height:auto;display:block;overflow:visible}
+.observatory .art text{fill:#b4a8cc;font-family:Consolas,monospace;letter-spacing:.08em}
+.observatory .art text.small{fill:#e4d9f4;font:16px "Segoe UI",sans-serif;letter-spacing:0}
+.observatory .spin{transform-box:fill-box;transform-origin:center;animation:spin 16s linear infinite}
+.observatory .twinkle{animation:twinkle 4s ease-in-out infinite alternate}
+.observatory .float{animation:float 5s ease-in-out infinite}
+.observatory .scan{animation:spin 6s linear infinite;transform-origin:0 0}
+.observatory .dash{animation:dash 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes dash{to{stroke-dashoffset:-52}}
+@keyframes twinkle{50%{opacity:.18}100%{opacity:.85}}
+.observatory .facts{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap}
+.observatory .facts strong{font-size:42px;font-weight:400;line-height:1;display:block;font-family:Georgia,serif;color:#e8dbfa}
+.observatory .facts small{display:block;margin-top:8px;color:#9b91af;font-size:12px}
+.observatory .fine{font-size:12px;color:#ada4bf}
+.observatory .source-link{text-decoration:none;color:#d8c6f3;letter-spacing:0;display:inline-flex;gap:12px;align-items:center}
+.observatory .source-link:hover{text-decoration:underline}
+.observatory .source-link span{opacity:.7}
+.observatory .twin-title{text-align:center;max-width:650px;margin:auto}
+.observatory .twin-title p{margin:12px auto}
+.observatory .twin-art{max-width:1130px;margin:0 auto -12px}
+.observatory .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:850px;margin:auto}
+.observatory figure{margin:0}
+.observatory .frame{position:relative;border:1px solid #62537c;background:#11101d;box-shadow:0 12px 25px #0006;min-height:0;overflow:hidden}
+.observatory .shot img{display:block;width:100%;height:auto}
+.observatory .shot img[hidden],.observatory .unavailable[hidden]{display:none!important}
+.observatory .unavailable{padding:11px 12px;text-align:center;font-size:12px;color:#b6a8cd;line-height:1.7;background:repeating-linear-gradient(135deg,#151221,#151221 20px,#181525 20px,#181525 21px)}
+.observatory .unavailable span{font-size:13px;display:inline-block;margin-right:6px;color:#b7a1e0}
+.observatory figcaption{padding:9px 0}
+.observatory .shot .frame:before,.observatory .shot .frame:after{content:"";position:absolute;width:11px;height:11px;pointer-events:none;z-index:1}
+.observatory .shot .frame:before{top:3px;left:3px;border-top:1px solid #e4d0ff;border-left:1px solid #e4d0ff}
+.observatory .shot .frame:after{bottom:3px;right:3px;border-bottom:1px solid #e4d0ff;border-right:1px solid #e4d0ff}
+.observatory .scene-three .split{grid-template-columns:1.3fr .85fr}
+.observatory .scene-three .copy{padding:0 15px}
+.observatory .film{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:start;margin-top:18px}
+.observatory .film .shot{border-top:1px solid #79698f;padding-top:8px}
+.observatory .film .shot .frame{min-height:0}
+.observatory .film .source-link{font-size:10px;line-height:1.4}
+.observatory .scene-four .split{grid-template-columns:.8fr 1.2fr}
+.observatory .screen-stack{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start;margin-top:10px}
+.observatory .screen-stack .shot:nth-child(2){margin-top:38px}
+.observatory .note{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1fr 1.9fr;gap:30px}
+.observatory .note h2{font-size:34px}
+.observatory .note p{margin:0 0 10px}
+.observatory .foot{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;gap:12px}
+.observatory .paused *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){}
+@media(max-width:750px){.observatory .intro,.observatory .split,.observatory .scene-three .split,.observatory .scene-four .split,.observatory .note{display:block}
+.observatory .intro p{margin-top:14px}
+.observatory .scene-three .copy{padding:0}
+.observatory .chapter{font-size:10px;align-items:center}
+.observatory .scene{padding:20px 0 25px}
+.observatory .facts strong{font-size:32px}
+.observatory .duo,.observatory .screen-stack{grid-template-columns:1fr}
+.observatory .screen-stack .shot:nth-child(2){margin-top:0}
+.observatory .film{grid-template-columns:1fr 1fr}
+.observatory .art{margin-top:10px}
+.observatory .foot{display:block}
+.observatory .brand .mono{font-size:9px}}
