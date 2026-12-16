@@ -36,6 +36,12 @@ Guest environments, separate results, recovery and lifecycle controls are being 
 
 **Engineering snapshot — 044, stability.** Supervisor 0.1.3 is running locally. Earlier tests verified test-document recovery, update rollback and concurrent operation of two separate browser contexts. The stability candidate passed four tests. End-to-end performance qualification is incomplete. Two ordinary chats and general application workflows have not yet passed acceptance.
 
+### Installed Windows interface
+
+<p align="center"><img src="docs/assets/live-panel/windows-panel-0.3.7.png" width="546" alt="Actual installed ARKHANGEL Panel 0.3.7"></p>
+
+Actual installed native panel **0.3.7**, December 16, 2026. Agent status, permissions and access to maintenance. Listener indicators do not establish authorization or queue health. [Capture provenance](docs/assets/live-panel/PROVENANCE.md).
+
 <details>
 <summary><strong>Genuine screenshots from earlier 038c tests</strong></summary>
 <br>
