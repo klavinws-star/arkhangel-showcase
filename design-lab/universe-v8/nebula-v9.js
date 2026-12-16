@@ -1,0 +1,10 @@
+import * as T from '../world/vendor/build/three.module.min.js';
+// Ray-integrated optical density inside finite 3D volumes, rendered behind the worlds.
+export function nebula(scene,grain){
+ const vertexShader='varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
+ const fragmentShader=`uniform sampler2D grain;uniform vec3 center,cold,warm;uniform float radius,seed;varying vec3 vW;
+ float n(vec3 p){float z=floor(p.z),t=fract(p.z);t=t*t*(3.-2.*t);vec2 u=(p.xy+vec2(37.,17.)*z+.5)/128.;return mix(texture2D(grain,u).r,texture2D(grain,u+vec2(37.,17.)/128.).r,t);}
+ void main(){vec3 ro=(cameraPosition-center)/radius,rd=normalize(vW-cameraPosition);float b=dot(ro,rd),c=dot(ro,ro)-1.;float h=b*b-c;if(h<0.)discard;h=sqrt(h);float a=max(0.,-b-h),z=-b+h;if(z<=a)discard;float stepSize=(z-a)/14.;vec4 accum=vec4(0.);for(int k=0;k<14;k++){float t=a+(float(k)+.5)*stepSize;vec3 p=ro+rd*t;float edge=max(0.,1.-dot(p,p));float curl=n(p*5.+seed);float large=n(p*6.+vec3(curl*3.,seed,0.));float detail=n(p*18.+curl*4.);float w=exp(-abs(p.y+.18*sin(p.x*4.+seed)+.23*cos(p.z*5.))*3.2);float density=smoothstep(.43,.79,large*.77+detail*.23)*edge*w;float alpha=1.-exp(-density*stepSize*2.3);vec3 color=mix(cold,warm,smoothstep(.35,.8,curl))*(.40+.8*detail);accum.rgb+=(1.-accum.a)*color*alpha;accum.a+=(1.-accum.a)*alpha;}if(accum.a<.002)discard;gl_FragColor=vec4(accum.rgb/max(accum.a,.001),accum.a*.73);}`;
+ for(const d of [{p:[-15,-9,-29],r:24,c:0x7968bd,w:0xb278bd,seed:4},{p:[22,-8,-34],r:27,c:0x343b75,w:0xb884bf,seed:17}]){
+ const center=new T.Vector3(...d.p),m=new T.ShaderMaterial({uniforms:{grain:{value:grain},center:{value:center},radius:{value:d.r},cold:{value:new T.Color(d.c)},warm:{value:new T.Color(d.w)},seed:{value:d.seed}},vertexShader,fragmentShader,side:T.BackSide,transparent:true,depthWrite:false,blending:T.AdditiveBlending});const mesh=new T.Mesh(new T.SphereGeometry(d.r,40,28),m);mesh.position.copy(center);mesh.renderOrder=1;scene.add(mesh)}
+}
