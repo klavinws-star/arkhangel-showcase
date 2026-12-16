@@ -1,0 +1,184 @@
+{
+  "errors": [],
+  "worlds": [
+    {
+      "id": 0,
+      "title": "Ядро координации",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 122,
+        "fps": 48,
+        "selected": 0,
+        "renderError": "",
+        "drawCalls": 95,
+        "triangles": 62152,
+        "sim": 0
+      }
+    },
+    {
+      "id": 1,
+      "title": "Магнитная атмосфера",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 179,
+        "fps": 48,
+        "selected": 1,
+        "renderError": "",
+        "drawCalls": 32,
+        "triangles": 54240,
+        "sim": 0
+      }
+    },
+    {
+      "id": 2,
+      "title": "Раскрытая кора",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 237,
+        "fps": 46,
+        "selected": 2,
+        "renderError": "",
+        "drawCalls": 15,
+        "triangles": 55480,
+        "sim": 0
+      }
+    },
+    {
+      "id": 3,
+      "title": "Город под атмосферой",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 295,
+        "fps": 46,
+        "selected": 3,
+        "renderError": "",
+        "drawCalls": 25,
+        "triangles": 79734,
+        "sim": 0
+      }
+    },
+    {
+      "id": 4,
+      "title": "Опаловые течения",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 386,
+        "fps": 43,
+        "selected": 4,
+        "renderError": "",
+        "drawCalls": 21,
+        "triangles": 50760,
+        "sim": 0
+      }
+    },
+    {
+      "id": 5,
+      "title": "Кристалл памяти",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 466,
+        "fps": 48,
+        "selected": 5,
+        "renderError": "",
+        "drawCalls": 14,
+        "triangles": 45764,
+        "sim": 0
+      }
+    },
+    {
+      "id": 6,
+      "title": "Переплетение орбит",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 531,
+        "fps": 45,
+        "selected": 6,
+        "renderError": "",
+        "drawCalls": 18,
+        "triangles": 53656,
+        "sim": 0
+      }
+    },
+    {
+      "id": 7,
+      "title": "Рождение горизонта",
+      "stats": {
+        "revision": 10,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "worlds": 8,
+        "frames": 620,
+        "fps": 46,
+        "selected": 7,
+        "renderError": "",
+        "drawCalls": 18,
+        "triangles": 77860,
+        "sim": 0
+      }
+    }
+  ],
+  "initial": {
+    "revision": 10,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "worlds": 8,
+    "frames": 9,
+    "fps": 1,
+    "selected": -1,
+    "renderError": "",
+    "drawCalls": 185,
+    "triangles": 241846,
+    "sim": 0
+  },
+  "motion": {
+    "revision": 10,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "worlds": 8,
+    "frames": 730,
+    "fps": 48,
+    "selected": -1,
+    "renderError": "",
+    "drawCalls": 185,
+    "triangles": 241846,
+    "sim": 1.3122999999999991
+  },
+  "mobile": {
+    "width": 390,
+    "viewport": 390
+  },
+  "final": {
+    "revision": 10,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 Ti (0x00001C82) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "worlds": 8,
+    "frames": 773,
+    "fps": 48,
+    "selected": -1,
+    "renderError": "",
+    "drawCalls": 175,
+    "triangles": 212290,
+    "sim": 2.215100000000003
+  }
+}
