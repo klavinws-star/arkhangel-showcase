@@ -1,0 +1,8 @@
+'use strict';
+(()=>{const player=document.getElementById('project-player');if(!player)return;
+const frames=[['01-loaded.png','Загружена исходная версия двух файлов.'],['02-preview.png','Предложение: построчное сравнение двух файлов, исходная ревизия ещё не изменена.'],['03-saved.png','Изменения утверждены; сохранена новая ревизия.'],['04-rollback.png','Предложено восстановление исходного содержимого.'],['05-restored.png','Откат утверждён; оба файла восстановлены новой ревизией.']];
+const image=document.getElementById('story-frame'),link=document.getElementById('story-full'),counter=document.getElementById('story-counter'),copy=document.getElementById('story-text'),play=document.getElementById('story-play');let index=0,timer=null;
+function show(i){index=(i+frames.length)%frames.length;const [f,t]=frames[index];image.src='assets/project-demo/'+f;link.href=image.src;image.alt=t;counter.textContent=String(index+1).padStart(2,'0')+' / 05';copy.textContent=t;}
+function stop(){clearInterval(timer);timer=null;play.textContent='▶ Воспроизвести';play.setAttribute('aria-pressed','false');}
+function start(){if(index===4)show(0);play.textContent='Ⅱ Пауза';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{if(index===4)stop();else show(index+1)},2500);}
+document.getElementById('story-prev').addEventListener('click',()=>{stop();show(index-1)});document.getElementById('story-next').addEventListener('click',()=>{stop();show(index+1)});play.addEventListener('click',()=>timer?stop():start());document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});show(0);stop();})();

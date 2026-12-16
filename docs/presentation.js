@@ -1,0 +1,5 @@
+'use strict';
+(()=>{const demo=document.querySelector('#demo'),pause=document.querySelector('#pause'),label=document.querySelector('#phase-label'),steps=[...demo.querySelectorAll('[data-step]')],motion=matchMedia('(prefers-reduced-motion: reduce)'),names=['Поручение','Распределение','Работа в средах','Результат'];let current=0,timer=null,playing=!motion.matches;
+function show(n){current=n;demo.dataset.phase=String(n);label.textContent=names[n];steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));}
+function sync(){clearInterval(timer);timer=null;demo.dataset.playing=String(playing);pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'Остановить анимацию':'Воспроизвести анимацию');if(playing&&!document.hidden)timer=setInterval(()=>show((current+1)%4),3200);}
+steps.forEach((b,i)=>b.addEventListener('click',()=>{playing=false;show(i);sync();}));pause.addEventListener('click',()=>{playing=!playing;sync();});motion.addEventListener('change',e=>{if(e.matches){playing=false;sync();}});document.addEventListener('visibilitychange',sync);show(0);sync();})();
